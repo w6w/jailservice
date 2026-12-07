@@ -32,6 +32,7 @@
 	 Don't forget to set a password for the "guest" user after running "./jailservice" for the FIRST TIME. Also, remember to set passwords for any new users, should you decide to add them to the jail.
 
  UNINSTALL:
+ 
 	As of now, the uninstallation is manual. 
 	 1 - Stop the service (#./jailservice stop). <-- Don't forget this! 
 	 2 - Delete the files "/bin/jailsh" , "/usr/sbin/chrootsh" , "/etc/sudoers.d/jail" and "./jailservice". 
