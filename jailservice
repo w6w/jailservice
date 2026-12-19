@@ -25,7 +25,7 @@ _Version="0.0.1" #20261207
 func_sysadj(){
 ### Adjusting permissions for sudo ###
 for i in `ls $_Jail/home/ | grep -v lost+found | cut -d"/" -f1` ; do
-    [[ -z "`grep "%$i ALL=(root) NOPASSWD: /usr/sbin/chrootsh" /etc/sudoers.d/jail 2> /dev/null`" ]] && echo "%$i ALL=(root) NOPASSWD: /usr/sbin/chrootsh" >> /etc/sudoers.d/jail
+    [[ -z "`grep "$i ALL=(root) NOPASSWD: /usr/sbin/chrootsh" /etc/sudoers.d/jail 2> /dev/null`" ]] && echo "$i ALL=(root) NOPASSWD: /usr/sbin/chrootsh" >> /etc/sudoers.d/jail
 done
 
 ### Adjusting sudo command ###
@@ -40,7 +40,7 @@ fi
 if [[ -a "/bin/jailsh" ]] ; then
   chown root:root /bin/jailsh ; chmod 0755 /bin/jailsh 
 else
-  echo -e '#!/bin/bash --noprofile \nsudo /usr/sbin/chrootsh \n exit 0' > /bin/jailsh
+  echo -e '#!/bin/bash --noprofile \nsudo /usr/sbin/chrootsh \nexit 0' > /bin/jailsh
   chown root:root /bin/jailsh ; chmod 0755 /bin/jailsh
 fi
 }  #<--------------------------End func_sysadj
